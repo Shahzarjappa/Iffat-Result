@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Happy Birthday, Iffat 💗</title>
+<meta name="claude:search" content="A romantic birthday website for Iffat with a five-scene animated Garden of Love, an openable love letter, a countdown to her birthday, tap-to-open gifts, a photo memories gallery, a blow-out-the-candles birthday cake and a final message. Soft pink and plum, cute and dreamy, with optional gentle music.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff3f6;--bg2:#ffe1ea;--ink:#5a2742;--soft:#8c5a73;--pink:#ff6f9c;--rose:#e0457b;--card:#ffffffcc;--gold:#f7b955;--leaf:#5cb98a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1330;--bg2:#44193f;--ink:#ffe6ef;--soft:#e7b8cc;--card:#ffffff17}}
+:root[data-theme="dark"]{--bg:#2a1330;--bg2:#44193f;--ink:#ffe6ef;--soft:#e7b8cc;--card:#ffffff17}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--ink);font-family:Georgia,"Times New Roman",serif;overflow-x:hidden;min-height:100%}
+h1,h2{font-family:"Brush Script MT","Segoe Script","Lucida Handwriting",cursive;font-weight:400;margin:0}
+h2{font-size:clamp(2rem,7vw,3.2rem);color:var(--rose);text-align:center}
+section{padding:70px 18px;max-width:900px;margin:auto;text-align:center;position:relative}
+p.sub{color:var(--soft);max-width:520px;margin:10px auto 26px;line-height:1.6}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:12px 26px;background:linear-gradient(135deg,var(--pink),var(--rose));color:#fff;box-shadow:0 8px 20px #e0457b44;transition:transform .2s}
+button:hover{transform:scale(1.05)}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.fl{position:absolute;bottom:-40px;animation:rise linear forwards;opacity:.7}
+@keyframes rise{to{transform:translateY(-110vh) rotate(40deg);opacity:0}}
+section,header{z-index:1}
+#top{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:10px;z-index:20;display:flex;gap:8px}
+#top button{padding:8px 14px;font-size:.9rem}
+/* hero */
+header{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 18px;position:relative}
+header h1{font-size:clamp(3rem,13vw,6.5rem);color:var(--rose);line-height:1.1;animation:pop 1.4s ease both}
+header .ar{font-size:1.6rem;color:var(--soft);margin-top:8px}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+/* letter */
+#env{width:min(320px,86vw);height:210px;margin:30px auto 0;position:relative;cursor:pointer}
+#env .back{position:absolute;inset:0;background:#ffb3c9;border-radius:10px;box-shadow:0 10px 26px #e0457b33}
+#env .paper{position:absolute;left:8%;right:8%;top:10px;height:85%;background:#fffdf7;border-radius:8px;transition:all .9s;padding:14px;color:#5a2742;font-size:.8rem;overflow:hidden}
+#env .front{position:absolute;inset:0;background:linear-gradient(135deg,#ff8fb1 50%,transparent 50%),linear-gradient(225deg,#ff8fb1 50%,transparent 50%);border-radius:10px;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+#env .flap{position:absolute;left:0;right:0;top:0;height:60%;background:#ff7aa3;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s;z-index:3}
+#env .seal{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);font-size:2rem;z-index:4;transition:opacity .4s}
+#env.open .flap{transform:rotateX(180deg);z-index:0}
+#env.open .seal{opacity:0}
+#env.open .paper{top:-190px;height:300px;z-index:2;opacity:0}
+#letter{display:none;max-width:560px;margin:22px auto 0;background:#fffdf7;color:#5a2742;border-radius:18px;padding:28px 24px;text-align:left;line-height:1.8;box-shadow:0 14px 36px #e0457b33;font-size:1.05rem;animation:pop .9s both}
+#letter.show{display:block}
+#letter b{font-family:"Brush Script MT","Segoe Script",cursive;font-size:1.7rem;font-weight:400;color:var(--rose)}
+/* gifts */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.gift{background:var(--card);border-radius:22px;padding:22px 14px;cursor:pointer;min-height:170px;box-shadow:0 8px 22px #e0457b22;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .3s}
+.gift:hover{transform:translateY(-4px) rotate(-1deg)}
+.gift .ic{font-size:3.2rem;animation:sway 2s ease-in-out infinite alternate}
+.gift p{margin:10px 0 0;line-height:1.5;color:var(--soft)}
+.gift.open .ic{animation:none}
+/* memories */
+.pol{background:#fff;color:#5a2742;padding:10px 10px 14px;border-radius:6px;box-shadow:0 8px 20px #0002;cursor:pointer;transform:rotate(var(--r));transition:transform .3s}
+.pol:hover{transform:rotate(0) scale(1.04)}
+.pol .ph{aspect-ratio:1;background:linear-gradient(135deg,#ffd0e0,#ffe9c9);background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;font-size:2.4rem;border-radius:3px}
+.pol small{display:block;margin-top:8px;font-family:"Brush Script MT","Segoe Script",cursive;font-size:1.2rem}
+/* cake */
+#cake{width:min(280px,80vw);margin:10px auto}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:fl .4s ease-in-out infinite alternate;transition:opacity .5s}
+@keyframes fl{to{transform:scale(1.15,.85)}}
+.out .flame{opacity:0}
+.conf{position:fixed;top:-20px;font-size:1.4rem;z-index:30;pointer-events:none;animation:fall 3.4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+/* final */
+#final p{font-size:1.2rem;line-height:1.9;max-width:560px;margin:14px auto}
+.big{font-family:"Brush Script MT","Segoe Script",cursive;font-size:clamp(2.2rem,8vw,3.6rem);color:var(--rose);margin-top:24px;animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.07)}}
+footer{padding:30px;text-align:center;color:var(--soft);font-size:.85rem}
+.rv{opacity:0;transform:translateY(24px);transition:all .9s}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#gate{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:linear-gradient(180deg,var(--bg),var(--bg2));transition:opacity 1.4s}
+#gate.gone{opacity:0;pointer-events:none}
+#gate h1{font-size:clamp(2.6rem,11vw,4.5rem);color:var(--rose);margin:8px 0}
+#top{z-index:60}
+#stage{position:relative;border-radius:24px;overflow:hidden;box-shadow:0 14px 40px #e0457b33;aspect-ratio:400/260;background:#ffe3d3}
+#pw,#pk{width:100%;height:100%;display:block}
+#pw{transition:filter 1.2s}#pw.dim{filter:blur(5px) brightness(.75)}
+.fg{transition:transform 3.2s ease-in-out}.fg.sitting,.fg.quick{transition-duration:1s}
+.walk .bd{animation:bob .35s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-2px)}}
+.walk .lw{animation:stp .35s ease-in-out infinite alternate}.walk .rw{animation:stp .35s ease-in-out infinite alternate-reverse}
+@keyframes stp{to{transform:rotate(14deg)}}
+.sitting .lw,.sitting .rw,.ls{display:none}.sitting .ls{display:inline}
+.blush{opacity:0;transition:opacity 1.6s}.bl .blush{opacity:.85}
+.hugging .bd{animation:hs 2.6s ease-in-out infinite alternate}@keyframes hs{to{transform:rotate(2deg)}}
+#sun{transform-box:fill-box;transform-origin:center;transition:all 2.5s;opacity:.6}#sun.br{opacity:1;transform:scale(1.5)}
+#hg,#hg2{opacity:0;transition:opacity 1s}#hg.on,#hg2.on{opacity:1}
+#pt{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#pt span{position:absolute;opacity:.85}
+.pp{top:-10px;animation:dr 9s linear forwards}@keyframes dr{to{transform:translate(70px,300px) rotate(300deg);opacity:0}}
+.hh{bottom:25%;animation:up 4s ease-out forwards}@keyframes up{to{transform:translateY(-190px);opacity:0}}
+#st,#lt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:opacity 1s}
+#st{background:#ffe9e3cc;z-index:3}#st.gone{opacity:0;pointer-events:none}
+#lt{opacity:0;pointer-events:none;z-index:2}#lt.show{opacity:1;pointer-events:auto}
+.lc{width:82%;max-width:340px;background:#fbf0d5;color:#5a3a1a;border:3px double #d9a441;border-radius:8px;padding:16px 14px;box-shadow:0 0 30px #ffd27a99;font-family:"Brush Script MT","Segoe Script",cursive;font-size:clamp(.95rem,3.6vw,1.35rem);line-height:1.5;transform:scale(.9);transition:transform 1s}
+#lt.show .lc{transform:none}
+#ll div{opacity:0;transition:opacity 1.4s}#ll div.on{opacity:1}
+.lc button{margin-top:8px;padding:6px 16px;font-size:.8rem;opacity:.85}
+#rp{position:absolute;right:8px;bottom:8px;z-index:4;padding:6px 12px;font-size:1rem;opacity:.7}
+.sway{animation:sway 3s ease-in-out infinite alternate;transform-origin:bottom center;transform-box:fill-box}@keyframes sway{to{rotate:5deg}}
+</style>
+</head>
+<body>
+<div id="fx"></div>
+
+<div id="top"><button id="mus" aria-label="Toggle music">🎵 Music</button><button id="thm" aria-label="Toggle theme">🌙</button></div>
+
+<header>
+  <div style="font-size:3rem">🌸</div>
+  <h1>Happy Birthday,<br>Iffat</h1>
+  <div class="ar">عفت</div>
+  <p class="sub">I made you a little garden, because you make everything in my life bloom.</p>
+  <button onclick="go('g')">Enter the garden 💗</button>
+</header>
+
+<section id="g" class="rv">
+  <h2>A Garden of Love</h2>
+  <p class="sub">A little moment, just for you.</p>
+  <div id="stage"><div id="pw"><svg id="pk" viewBox="0 0 400 260" role="img" aria-label="Animated park scene: a couple meets at a bench, he gives her flowers and a love letter, and they hug">
+   <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc9d9"/><stop offset=".55" stop-color="#ffd9bd"/><stop offset="1" stop-color="#fff1d6"/></linearGradient><radialGradient id="sg"><stop offset="0" stop-color="#fff3b8"/><stop offset="1" stop-color="#fff3b800"/></radialGradient></defs>
+   <rect width="400" height="260" fill="url(#sk)"/><circle id="sun" cx="200" cy="95" r="80" fill="url(#sg)"/>
+   <g class="sway" style="animation-duration:5s"><rect x="25" y="120" width="10" height="95" fill="#8a5a3c"/><ellipse cx="30" cy="95" rx="42" ry="48" fill="#6fbf7a"/><ellipse cx="44" cy="70" rx="28" ry="30" fill="#86d08e"/></g><g class="sway" style="animation-duration:5s"><rect x="367" y="120" width="10" height="95" fill="#8a5a3c"/><ellipse cx="372" cy="95" rx="42" ry="48" fill="#6fbf7a"/><ellipse cx="358" cy="70" rx="28" ry="30" fill="#86d08e"/></g>
+   <rect y="205" width="400" height="55" fill="#8ccf8a"/><rect y="205" width="400" height="6" fill="#74bd79"/><circle cx="60" cy="235" r="2.6" fill="#ff8fb1"/><circle cx="100" cy="245" r="2.6" fill="#ffd36b"/><circle cx="140" cy="238" r="2.6" fill="#fff"/><circle cx="260" cy="240" r="2.6" fill="#ff8fb1"/><circle cx="300" cy="232" r="2.6" fill="#ffd36b"/><circle cx="340" cy="244" r="2.6" fill="#c58bff"/><circle cx="30" cy="248" r="2.6" fill="#ffd36b"/><circle cx="372" cy="236" r="2.6" fill="#fff"/>
+   <g fill="#a9714a"><rect x="148" y="150" width="104" height="7" rx="2"/><rect x="148" y="178" width="104" height="8" rx="2"/><rect x="152" y="186" width="6" height="28"/><rect x="242" y="186" width="6" height="28"/><rect x="152" y="157" width="5" height="22"/><rect x="243" y="157" width="5" height="22"/></g>
+   <g id="figs"></g>
+   <path id="hg" d="M184 164 Q200 178 216 164" stroke="#5b8fd6" stroke-width="6" fill="none" stroke-linecap="round"/><path id="hg2" class="hgx" d="M216 172 Q200 186 184 172" stroke="#ff8fb1" stroke-width="6" fill="none" stroke-linecap="round"/>
+   <g id="bq" style="transform:translate(205px,172px) scale(0);opacity:0;transition:all 1.2s"><path d="M0 0 L-3 22 M0 0 L4 22" stroke="#3f9f6f" stroke-width="2.5"/><circle cx="-8" cy="-8" r="5.5" fill="#e0457b"/><circle cx="7" cy="-10" r="5.5" fill="#ff8fb1"/><circle cx="0" cy="-15" r="5.5" fill="#ffb347"/><circle cx="-12" cy="-1" r="5.5" fill="#c58bff"/><circle cx="11" cy="-2" r="5.5" fill="#e0457b"/><rect x="3" y="2" width="9" height="6" fill="#fff6dc" stroke="#d9a441" stroke-width=".8"/><path d="M-4 16 L6 16" stroke="#ff6f9c" stroke-width="2.5"/></g>
+  </svg></div>
+  <div id="pt"></div>
+  <div id="lt"><div class="lc"><div id="ll"><div>Hi Iffat,</div><div>Happy Birthday, my love.</div><div>You are the most beautiful garden of my heart.</div><div>I love you beyond everything.</div></div><button id="lcl">Close &amp; Continue</button></div></div>
+  <div id="st"><button id="sb">Open Your Surprise ♥</button></div>
+  <button id="rp" aria-label="Replay">↻</button></div>
+</section>
+
+<section id="l" class="rv">
+  <h2>A Letter for You</h2>
+  <p class="sub">Tap the envelope.</p>
+  <div id="env" role="button" tabindex="0" aria-label="Open the love letter">
+    <div class="back"></div><div class="paper">💌</div><div class="front"></div><div class="flap"></div><div class="seal">💗</div>
+  </div>
+  <div id="letter">
+    <b>My dearest Iffat,</b><br>
+    Happy Birthday, my love. I looked for the right words and realised none are big enough, so here are the true ones.<br><br>
+    You are the calm after my longest days, the laugh I did not know I needed, and the person my heart reaches for first. Loving you feels like home and like adventure at the same time.<br><br>
+    Thank you for your patience, your kindness and the way you believe in me. I promise to keep choosing you, every single day, in every season of our garden.<br><br>
+    May this year bring you everything soft, bright and beautiful. You deserve all of it, and more.<br><br>
+    Forever yours,<br><b>Shahzar</b> 💗
+  </div>
+</section>
+
+
+
+<section id="gf" class="rv">
+  <h2>Little Surprises</h2>
+  <p class="sub">Tap each gift to unwrap it.</p>
+  <div class="grid">
+    <div class="gift" data-t="A coupon for one dinner date, your choice of place, my treat. 🍽️"><div class="ic">🎁</div><p>Tap me</p></div>
+    <div class="gift" data-t="A promise: I will always listen first, and hold your hand through every storm. 🤝"><div class="ic">🎀</div><p>Tap me</p></div>
+    <div class="gift" data-t="Open when you miss me: close your eyes, breathe, and know I am thinking of you. 💞"><div class="ic">💝</div><p>Tap me</p></div>
+  </div>
+</section>
+
+<section id="mem" class="rv">
+  <h2>Our Memories</h2>
+  <p class="sub">Tap a frame to add one of our photos. They stay private on your device and are not saved.</p>
+  <div class="grid" id="mg"></div>
+  <input type="file" id="fi" accept="image/*" hidden>
+</section>
+
+<section id="ck" class="rv">
+  <h2>Make a Wish</h2>
+  <p class="sub">Close your eyes, think of something beautiful, then blow out the candles.</p>
+  <svg id="cake" viewBox="0 0 280 260" role="img" aria-label="Birthday cake with three candles">
+    <ellipse cx="140" cy="240" rx="120" ry="14" fill="#0001"/>
+    <rect x="40" y="160" width="200" height="70" rx="14" fill="#ffb3c9"/><rect x="60" y="110" width="160" height="56" rx="14" fill="#ff8fb1"/>
+    <path d="M40 175 q15 22 30 0 q15 22 30 0 q15 22 30 0 q15 22 30 0 q15 22 30 0 q15 22 30 0 q10 16 20 0" fill="#fff" />
+    <path d="M60 126 q13 18 26 0 q13 18 26 0 q13 18 26 0 q13 18 26 0 q13 18 26 0 q8 12 14 0" fill="#fff"/>
+    <g id="cds2"><rect x="100" y="76" width="9" height="36" rx="3" fill="#ffd36b"/><rect x="135" y="76" width="9" height="36" rx="3" fill="#c58bff"/><rect x="170" y="76" width="9" height="36" rx="3" fill="#8fd3ff"/>
+      <ellipse class="flame" cx="104" cy="66" rx="6" ry="11" fill="#ff9d2f"/><ellipse class="flame" cx="139" cy="66" rx="6" ry="11" fill="#ff9d2f" style="animation-delay:-.2s"/><ellipse class="flame" cx="174" cy="66" rx="6" ry="11" fill="#ff9d2f" style="animation-delay:-.1s"/></g>
+    <text x="140" y="150" text-anchor="middle" font-size="20" fill="#e0457b" font-family="Brush Script MT,cursive">Iffat 💗</text>
+  </svg>
+  <button id="blow">Blow the candles 🕯️</button>
+</section>
+
+<section id="final" class="rv">
+  <h2>One Last Thing</h2>
+  <p>Iffat, you are my favourite hello, my sweetest thought and my safest place.</p>
+  <p>Thank you for being you. Thank you for being mine.</p>
+  <div class="big">I love you, always 💗</div>
+  <p style="margin-top:22px"><button onclick="confetti();chime()">Celebrate again 🎉</button></p>
+</section>
+<footer>Made with all my love, by Shahzar · 18 December</footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+/* audio */
+let ac,musOn=false,mt;
+function ctx(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}return ac}
+function tone(f,t0,d,v=.06,type='sine'){const a=ctx();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+.03);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g).connect(a.destination);o.start(t0);o.stop(t0+d+.05)}
+function chime(){const a=ctx();if(!a)return;[784,988,1319].forEach((f,i)=>tone(f,a.currentTime+i*.09,.6,.08))}
+const N=[392,494,587,784,659,587,494,440,523,659,880,784,659,587,523,494];
+function loop(){const a=ctx();if(!a||!musOn)return;let t=a.currentTime+.05;N.forEach((f,i)=>{tone(f,t+i*.5,1.2,.04,'triangle');if(i%4===0)tone(f/2,t+i*.5,2,.03)});mt=setTimeout(loop,N.length*500-50)}
+$('#mus').onclick=()=>{musOn=!musOn;$('#mus').textContent=musOn?'🔇 Mute':'🎵 Music';clearTimeout(mt);if(musOn)loop()};
+$('#thm').onclick=()=>{const r=document.documentElement;const dark=getComputedStyle(r).getPropertyValue('--bg').trim()==='#2a1330';r.dataset.theme=dark?'light':'dark';$('#thm').textContent=dark?'🌙':'☀️'};
+/* floating hearts */
+const fx=$('#fx');setInterval(()=>{if(document.hidden)return;const e=document.createElement('span');e.className='fl';e.textContent=['💗','🌸','✨','💖','🌷'][Math.random()*5|0];e.style.left=Math.random()*100+'%';e.style.fontSize=(14+Math.random()*18)+'px';e.style.animationDuration=(8+Math.random()*8)+'s';fx.appendChild(e);setTimeout(()=>e.remove(),17000)},900);
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.15});$$('.rv').forEach(e=>io.observe(e));
+/* park animation */
+const sl=ms=>new Promise(r=>setTimeout(r,ms));let run=0,hint,pint,lres;
+function mk(id,skin,hair,top,low,girl){
+ const hb=girl?`<path d="M-12 -68 Q-12 -84 0 -83 Q12 -84 12 -68 L13 -42 Q8 -40 9 -56 L-9 -56 Q-8 -40 -13 -42Z" fill="${hair}"/>`:'';
+ const hf=girl?`<path d="M-10 -72 Q0 -82 10 -72 Q2 -76 -10 -72Z" fill="${hair}"/>`:`<path d="M-11 -70 Q-10 -82 0 -81 Q11 -82 11 -70 Q4 -75 -11 -70Z" fill="${hair}"/>`;
+ const body=girl?`<path d="M-10 -56 L10 -56 L16 -18 L-16 -18Z" fill="${top}"/>`:`<rect x="-9" y="-58" width="18" height="30" rx="7" fill="${top}"/>`;
+ return `<g id="${id}" class="fg"><g style="transform:scaleX(${girl?-1:1})"><g class="bd">${hb}<g class="lw"><rect x="-8" y="-30" width="6" height="30" fill="${low}"/></g><g class="rw"><rect x="2" y="-30" width="6" height="30" fill="${low}"/></g><g class="ls"><rect x="-6" y="-27" width="24" height="7" rx="3" fill="${low}"/><rect x="12" y="-27" width="7" height="25" rx="3" fill="${low}"/></g>${body}<rect x="-14" y="-56" width="5" height="22" rx="2.5" fill="${top}"/><rect x="9" y="-56" width="5" height="22" rx="2.5" fill="${top}"/><circle cy="-68" r="10" fill="${skin}"/>${hf}<circle cx="-4" cy="-68" r="1.3" fill="#333"/><circle cx="4" cy="-68" r="1.3" fill="#333"/><path d="M-4 -63 Q0 -60 4 -63" stroke="#a33" stroke-width="1" fill="none"/><circle class="blush" cx="-7" cy="-64" r="2.8" fill="#ff7f9f"/><circle class="blush" cx="7" cy="-64" r="2.8" fill="#ff7f9f"/></g></g></g>`}
+$('#figs').innerHTML=mk('boy','#f1c9a5','#3b2a22','#5b8fd6','#3d4a6b',0)+mk('gf2','#f6d2b5','#2b1b1b','#ff8fb1','#f6d2b5',1);
+const boy=$('#boy'),gf=$('#gf2'),bq=$('#bq'),pt=$('#pt');
+const P=(e,x,y)=>e.style.transform=`translate(${x}px,${y}px)`;
+function spawn(c,cls){const e=document.createElement('span');e.className=cls;e.textContent=c;e.style.left=Math.random()*95+'%';e.style.fontSize=(12+Math.random()*12)+'px';pt.appendChild(e);setTimeout(()=>e.remove(),9500)}
+function reset(){run++;clearInterval(hint);clearInterval(pint);P(boy,-40,215);P(gf,440,215);[boy,gf].forEach(e=>e.setAttribute('class','fg'));
+ bq.style.transform='translate(205px,172px) scale(0)';bq.style.opacity=0;$('#hg').classList.remove('on');$('#hg2').classList.remove('on');$('#pw').classList.remove('dim');$('#sun').classList.remove('br');$('#lt').classList.remove('show');$$('#ll div').forEach(d=>d.classList.remove('on'))}
+async function play(){reset();const id=run;const w=async ms=>{await sl(ms);if(id!==run)throw 0};
+ pint=setInterval(()=>{spawn(['🌸','✨','🌸'][Math.random()*3|0],'pp')},1100);
+ try{
+  boy.classList.add('walk');gf.classList.add('walk');await w(80);P(boy,140,215);P(gf,262,215);await w(3400);
+  boy.classList.remove('walk');gf.classList.remove('walk');
+  boy.classList.add('sitting');gf.classList.add('sitting');P(boy,178,210);P(gf,222,210);await w(1200);
+  boy.classList.add('bl');gf.classList.add('bl');await w(3200);
+  boy.classList.remove('sitting');boy.classList.add('quick');P(boy,192,215);await w(1200);
+  bq.style.opacity=1;bq.style.transform='translate(205px,170px) scale(1)';chime();
+  for(let i=0;i<8;i++)spawn('✨','hh');await w(2200);
+  bq.style.transform='translate(226px,178px) scale(.9)';await w(1800);
+  $('#pw').classList.add('dim');$('#lt').classList.add('show');await w(1300);
+  for(const d of $$('#ll div')){d.classList.add('on');await w(1900)}
+  await new Promise(r=>lres=r);if(id!==run)throw 0;
+  $('#lt').classList.remove('show');$('#pw').classList.remove('dim');await w(1100);
+  gf.classList.remove('sitting');gf.classList.add('quick');P(gf,214,215);P(boy,186,215);bq.style.transform='translate(228px,190px) scale(.8)';await w(1400);
+  $('#hg').classList.add('on');$('#hg2').classList.add('on');$('#sun').classList.add('br');boy.classList.add('hugging');gf.classList.add('hugging');chime();
+  hint=setInterval(()=>spawn('💗','hh'),500);
+ }catch(e){}}
+$('#lcl').onclick=()=>lres&&lres();
+$('#sb').onclick=()=>{if(!musOn)$('#mus').click();$('#st').classList.add('gone');play()};
+$('#rp').onclick=play;
+reset();
+/* letter */
+const env=$('#env');const openL=()=>{env.classList.add('open');setTimeout(()=>$('#letter').classList.add('show'),600);chime()};
+env.onclick=openL;env.onkeydown=e=>(e.key==='Enter'||e.key===' ')&&openL();
+/* gifts */
+$$('.gift').forEach(g=>g.onclick=()=>{if(g.classList.contains('open'))return;g.classList.add('open');g.querySelector('.ic').textContent='✨';g.querySelector('p').textContent=g.dataset.t;chime()});
+/* memories */
+const caps2=['The day we met','Our first laugh','Favourite smile','Adventure day','Cozy moments','Us, always'];const em=['💞','😊','🌼','🌅','☕','💍'];
+const mg=$('#mg'),fi=$('#fi');let cur;
+caps2.forEach((c,i)=>{const d=document.createElement('div');d.className='pol';d.style.setProperty('--r',((i%2?1:-1)*(1+i%3))+'deg');d.innerHTML=`<div class="ph">${em[i]}</div><small>${c}</small>`;d.onclick=()=>{cur=d;fi.click()};mg.appendChild(d)});
+fi.onchange=()=>{const f=fi.files[0];if(!f||!cur)return;const r=new FileReader();r.onload=()=>{const p=cur.querySelector('.ph');p.style.backgroundImage=`url(${r.result})`;p.textContent=''};r.readAsDataURL(f);fi.value=''};
+/* cake & confetti */
+function confetti(){for(let i=0;i<46;i++){const e=document.createElement('span');e.className='conf';e.textContent=['🎉','💖','✨','🌸','🎊'][i%5];e.style.left=Math.random()*100+'%';e.style.animationDelay=Math.random()*1.2+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),5000)}}
+$('#blow').onclick=()=>{$('#cake').classList.add('out');$('#blow').textContent='Your wish is on its way ✨';confetti();chime()};
+</script>
+</body>
+</html>
